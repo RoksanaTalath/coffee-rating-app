@@ -1,0 +1,111 @@
+{
+  "info": {
+    "name": "BrewVote — Coffee Rating API",
+    "description": "Complete Postman collection for the Coffee Rating API v1",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8000/api/v1", "type": "string" },
+    { "key": "coffeeId", "value": "1", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": { "method": "GET", "url": "{{baseUrl}}/../../health" }
+        }
+      ]
+    },
+    {
+      "name": "Coffees",
+      "item": [
+        {
+          "name": "List Coffees (default)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/coffees" }
+        },
+        {
+          "name": "List Coffees — search + filter",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/coffees?search=ethiopian&roast_type=Light&sort_by=net_votes&page=1&page_size=6",
+              "query": [
+                { "key": "search", "value": "ethiopian" },
+                { "key": "roast_type", "value": "Light" },
+                { "key": "sort_by", "value": "net_votes" },
+                { "key": "page", "value": "1" },
+                { "key": "page_size", "value": "6" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Coffee by ID",
+          "request": { "method": "GET", "url": "{{baseUrl}}/coffees/{{coffeeId}}" }
+        },
+        {
+          "name": "Create Coffee",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/coffees",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test Espresso\",\n  \"description\": \"A bold and rich espresso with dark chocolate notes.\",\n  \"origin\": \"Italy\",\n  \"roast_type\": \"Dark\",\n  \"image_url\": \"https://images.unsplash.com/photo-1504630083234-14187a9df0f5?w=600\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Update Coffee",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/coffees/{{coffeeId}}",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Updated description with more detail.\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Coffee",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/coffees/{{coffeeId}}" }
+        }
+      ]
+    },
+    {
+      "name": "Voting",
+      "item": [
+        {
+          "name": "Upvote Coffee",
+          "request": { "method": "POST", "url": "{{baseUrl}}/coffees/{{coffeeId}}/vote/up" }
+        },
+        {
+          "name": "Downvote Coffee",
+          "request": { "method": "POST", "url": "{{baseUrl}}/coffees/{{coffeeId}}/vote/down" }
+        }
+      ]
+    },
+    {
+      "name": "Stats & Leaderboard",
+      "item": [
+        {
+          "name": "Get Stats",
+          "request": { "method": "GET", "url": "{{baseUrl}}/coffees/stats" }
+        },
+        {
+          "name": "Get Leaderboard (top 10)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/coffees/leaderboard?limit=10",
+              "query": [{ "key": "limit", "value": "10" }]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
