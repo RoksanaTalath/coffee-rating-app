@@ -4,7 +4,6 @@ Coffee ORM model — represents a coffee item in the database.
 
 from datetime import datetime, timezone
 from sqlalchemy import Column, Integer, String, Text, DateTime, CheckConstraint
-from sqlalchemy.orm import relationship
 from app.db.base import Base
 
 

@@ -7,7 +7,6 @@ import asyncio
 from app.db.session import engine, AsyncSessionLocal
 from app.db.base import Base
 from app.models.coffee import Coffee
-from app.models.vote import Vote
 
 
 SAMPLE_COFFEES = [

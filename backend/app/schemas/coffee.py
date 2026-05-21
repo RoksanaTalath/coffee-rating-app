@@ -4,7 +4,7 @@ Pydantic schemas for Coffee — request validation & response serialization.
 
 from datetime import datetime
 from typing import Optional, List
-from pydantic import BaseModel, Field, HttpUrl
+from pydantic import BaseModel, Field
 from enum import Enum
 
 
